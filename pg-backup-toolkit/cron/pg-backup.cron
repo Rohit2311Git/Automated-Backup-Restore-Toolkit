@@ -1,0 +1,8 @@
+# Alternative to systemd. Install:  sudo cp cron/pg-backup.cron /etc/cron.d/pg-backup
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+30 1 * * *  postgres /opt/pg-backup-toolkit/bin/logical_backup.sh
+30 2 * * 0  postgres /opt/pg-backup-toolkit/bin/physical_backup.sh
+30 3 * * 1  postgres /opt/pg-backup-toolkit/bin/restore_verify.sh
+30 4 * * *  postgres /opt/pg-backup-toolkit/bin/retention.sh

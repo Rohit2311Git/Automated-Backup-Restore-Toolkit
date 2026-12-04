@@ -1,0 +1,22 @@
+# Copy to /etc/pg-backup-toolkit/backup.conf (or config/backup.conf) and edit.
+# NEVER commit the real backup.conf (it is in .gitignore).
+
+BACKUP_ROOT=/var/backups/postgresql
+LOG_DIR=/var/log/pg-backup
+WAL_ARCHIVE_DIR=/var/backups/postgresql/wal
+
+RETENTION_DAYS=7        # delete backups older than this ...
+MIN_KEEP=2              # ... but always keep this many newest complete ones
+
+EXCLUDE_DBS=""          # space separated, e.g. "postgres testdb"
+ALERT_EMAIL="dba@example.com"   # leave empty to disable email
+
+# Connection (peer auth as postgres OS user, or ~/.pgpass)
+PGHOST=/var/run/postgresql
+PGPORT=5432
+PGUSER=postgres
+
+# Verification
+VERIFY_MIN_TABLES=1
+VERIFY_PORT=55432
+# PG_BIN=/usr/lib/postgresql/16/bin

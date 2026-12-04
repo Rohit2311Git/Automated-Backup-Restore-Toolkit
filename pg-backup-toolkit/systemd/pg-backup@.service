@@ -1,0 +1,12 @@
+[Unit]
+Description=PostgreSQL backup job: %i
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+ExecStart=/opt/pg-backup-toolkit/bin/%i.sh
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=6h

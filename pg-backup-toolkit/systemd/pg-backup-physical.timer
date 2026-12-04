@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly physical base backup
+
+[Timer]
+OnCalendar=Sun *-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=120
+Unit=pg-backup@physical_backup.service
+
+[Install]
+WantedBy=timers.target

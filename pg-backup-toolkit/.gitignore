@@ -1,0 +1,6 @@
+config/backup.conf
+*.log
+*.dump
+*.tar.gz
+*.sql.gz
+.env

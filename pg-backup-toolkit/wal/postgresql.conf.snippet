@@ -1,0 +1,9 @@
+# Add to postgresql.conf (restart needed for archive_mode / wal_level / max_wal_senders)
+wal_level = replica
+archive_mode = on
+archive_command = '/opt/pg-backup-toolkit/wal/archive_wal.sh %p %f'
+archive_timeout = 300          # force a WAL switch at least every 5 min
+max_wal_senders = 5            # needed by pg_basebackup
+
+# pg_hba.conf (for local pg_basebackup):
+# local   replication   postgres   peer

@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly restore verification
+
+[Timer]
+OnCalendar=Mon *-*-* 03:30:00
+Persistent=true
+RandomizedDelaySec=120
+Unit=pg-backup@restore_verify.service
+
+[Install]
+WantedBy=timers.target
